@@ -58,3 +58,11 @@
 .categories .category.life>img{left:-100%!important;top:0!important;}
 .categories .category.learn>img{left:0!important;top:-100%!important;}
 .categories .category.emotion>img{left:-100%!important;top:-100%!important;}
+
+/* Reliable sprite crop: each card uses only one quadrant as its background */
+.categories .category{background-image:url("assets/category-scenes.jpg")!important;background-size:200% 200%!important;background-repeat:no-repeat!important;}
+.categories .category>img{display:none!important;}
+.categories .category.family{background-position:left top!important;}
+.categories .category.life{background-position:right top!important;}
+.categories .category.learn{background-position:left bottom!important;}
+.categories .category.emotion{background-position:right bottom!important;}

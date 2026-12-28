@@ -66,3 +66,8 @@
 .categories .category.life{background-position:right top!important;}
 .categories .category.learn{background-position:left bottom!important;}
 .categories .category.emotion{background-position:right bottom!important;}
+
+/* Final category fix: each card loads its own separately named SVG crop */
+.categories .category{background-image:none!important;background-color:#06452b!important}
+.categories .category>img{display:block!important;position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:auto!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;transform:none!important}
+.categories .category:hover>img{transform:scale(1.025)!important}

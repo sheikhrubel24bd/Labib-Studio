@@ -106,3 +106,48 @@
   object-fit:cover!important;
   display:block!important;
 }
+
+
+/* Mobile header: keep the brand mark at the far left */
+@media (max-width:760px){
+  header{
+    justify-content:space-between!important;
+    padding-left:14px!important;
+    padding-right:18px!important;
+  }
+  header .logo{
+    width:60px!important;
+    height:60px!important;
+    margin:0!important;
+    padding:0!important;
+    flex:0 0 60px!important;
+    justify-content:flex-start!important;
+  }
+  header .logo img{
+    display:block!important;
+    width:60px!important;
+    height:60px!important;
+    max-width:60px!important;
+    object-fit:contain!important;
+    object-position:left center!important;
+  }
+  header #menuBtn{margin-left:auto!important}
+  /* The 16:9 cover is shown in full on phones instead of being zoom-cropped */
+  .hero{
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    aspect-ratio:1672 / 941!important;
+    padding:12px 14px!important;
+    background-size:100% 100%!important;
+    background-position:center center!important;
+    align-items:flex-end!important;
+  }
+  .hero-copy{
+    max-width:62%!important;
+    padding-bottom:3px!important;
+  }
+  .hero h1{font-size:clamp(19px,5vw,30px)!important;line-height:1.08!important;margin:0 0 5px!important}
+  .hero p{font-size:clamp(10px,2.8vw,15px)!important;line-height:1.25!important;margin:0 0 8px!important}
+  .hero .btn{font-size:clamp(9px,2.7vw,13px)!important;padding:6px 9px!important;margin:0 4px 4px 0!important;border-radius:8px!important}
+}

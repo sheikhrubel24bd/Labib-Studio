@@ -1,0 +1,10 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, query, where, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig, siteSettings } from "./firebase-config.js";
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
+for(const [id,url] of [["youtubeChannel",siteSettings.youtubeUrl],["youtubeAbout",siteSettings.youtubeUrl],["facebookPage",siteSettings.facebookUrl]]){const el=document.getElementById(id);if(url){el.href=url}else{el.hidden=true}}
+function videoId(url){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1);if(u.searchParams.get("v"))return u.searchParams.get("v");const m=u.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/);return m?.[1]||null}catch{return null}}
+function safe(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadStories(){const app=initializeApp(firebaseConfig),db=getFirestore(app);const q=query(collection(db,"stories"),where("published","==",true),orderBy("createdAt","desc"));const snap=await getDocs(q);const grid=document.getElementById("storyGrid");if(snap.empty){grid.innerHTML='<p class="empty">নতুন গল্প শীঘ্রই আসছে।</p>';return}grid.innerHTML=snap.docs.map(d=>{const v=d.data(),id=videoId(v.url),cover=v.coverUrl||(id?'https://img.youtube.com/vi/'+id+'/hqdefault.jpg':'');return '<a class="story-card" href="'+safe(v.url)+'" target="_blank" rel="noopener"><div class="thumb"><img loading="lazy" src="'+safe(cover)+'" alt="'+safe(v.title)+'"><span class="play">▶</span></div><h3>'+safe(v.title)+'</h3></a>'}).join("")}
+loadStories().catch(err=>{console.error("Story feed unavailable",err);document.getElementById("storyGrid").innerHTML='<p class="empty">গল্পগুলো এখন লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।</p>'});

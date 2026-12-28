@@ -1,32 +1,16 @@
-# English Bites — Remotion starter
+# Labib Studio Website
 
-A 9:16 vertical Remotion video project for English-learning lessons.
+Responsive Bengali story showcase website. Videos are hosted on YouTube/Facebook; this site only displays cards and opens the original link.
 
-## Project settings
-- 1080 × 1920 (vertical)
-- 30 fps
-- 60 seconds
-- Brand palette: green #006A4E, pale green #E8F5EE, white, red #E53935
+## Firebase setup required before deployment
+1. Create/select a Firebase project and register a Web App.
+2. Copy the Web App config into `firebase-config.js`.
+3. Enable Firestore and Firebase Authentication (Email/Password).
+4. Add site administrator in Firebase Authentication.
+5. Create a `stories` collection. Each document: `title` (string), `url` (string), optional `coverUrl` (string), `published` (boolean), `createdAt` (timestamp).
+6. Set `siteSettings.youtubeUrl` and `siteSettings.facebookUrl`.
 
-## Run
-Requires Node.js and a compatible environment.
+No demo video records are included. No localStorage-based fake admin panel is included. Admin publishing interface will be added after the Firebase project details and admin account are configured.
 
-```bash
-npm install
-npm run start
-```
-
-Render an MP4:
-
-```bash
-npm run build
-```
-
-## Edit lesson text
-Update the English and Bengali lines in `src/lesson.ts`.
-
-## Voice-over
-Place a licensed voice-over audio file in the public assets folder and add it to the composition using Remotion's Audio component. The starter intentionally does not include generated audio, so no voice credits are consumed.
-
-## Android note
-This repository is source code, not an Android video editor. Remotion rendering in a mobile browser is not guaranteed; a compatible cloud or desktop rendering environment may be needed. No successful render is claimed by this initial commit.
+## Deploy
+Enable GitHub Pages for the repository root (main branch).

@@ -9,6 +9,6 @@ export const firebaseConfig = {
   appId: "REPLACE_WITH_APP_ID"
 };
 export const siteSettings = {
-  youtubeUrl: "",
-  facebookUrl: ""
+  youtubeUrl: "https://youtube.com/@labibstudio25?si=FCPSdw8WUEyargAb",
+  facebookUrl: "https://www.facebook.com/share/1dgWLmBPsd/"
 };

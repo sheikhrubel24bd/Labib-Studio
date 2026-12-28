@@ -77,3 +77,9 @@
 .categories .category>img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;transform:none!important}
 .categories .category>span{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:2!important;min-height:30%!important}
 .categories .category:hover>img{transform:scale(1.02)!important}
+
+/* Definitive visibility fix for the four individual category illustrations */
+.categories .category{position:relative!important;isolation:isolate!important;background:#075127!important;overflow:hidden!important}
+.categories .category::before{z-index:0!important}
+.categories .category>img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;opacity:1!important;visibility:visible!important;z-index:1!important}
+.categories .category>span{z-index:2!important}

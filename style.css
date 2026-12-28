@@ -5,3 +5,28 @@
 .categories .category>span{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:18px 8px;background:linear-gradient(0deg,#032819ed 0%,#03281910 100%);font-size:20px;font-weight:700;text-align:center;color:#fff;text-shadow:0 2px 5px #000}
 .categories .category>span b{font-size:28px;color:#ffdc51}
 @media(max-width:760px){.categories .category{min-height:150px}.categories .category>span{font-size:16px}}
+
+/* Responsive card sizing for phones and tablets */
+.story-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.story-card{min-width:0}
+.thumb{width:100%;height:190px;aspect-ratio:auto}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){
+  .story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .thumb{height:155px}
+  .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .categories .category{min-height:132px}
+}
+@media(max-width:480px){
+  .section{padding:22px 14px 10px}
+  .section-title{font-size:25px;gap:10px}
+  .section-title:before,.section-title:after{width:32px}
+  .story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .thumb{height:112px}
+  .story-card h3{font-size:15px;line-height:1.35;margin:7px 8px 9px}
+  .play{width:38px;height:38px;font-size:17px;border-width:2px}
+  .categories .category{min-height:112px;border-radius:10px}
+  .categories .category>span{font-size:15px;padding:12px 5px;gap:4px}
+  .categories .category>span b{font-size:22px}
+}

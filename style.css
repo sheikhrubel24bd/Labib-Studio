@@ -51,3 +51,10 @@
 .categories .category.life>img{left:-100%;top:0}
 .categories .category.learn>img{left:0;top:-100%}
 .categories .category.emotion>img{left:-100%;top:-100%}
+
+/* Fix: show exactly one quadrant of the 2x2 3D artwork sheet in each card */
+.categories .category>img{inset:auto!important;right:auto!important;bottom:auto!important;width:200%!important;height:200%!important;max-width:none!important;object-fit:fill!important;}
+.categories .category.family>img{left:0!important;top:0!important;}
+.categories .category.life>img{left:-100%!important;top:0!important;}
+.categories .category.learn>img{left:0!important;top:-100%!important;}
+.categories .category.emotion>img{left:-100%!important;top:-100%!important;}

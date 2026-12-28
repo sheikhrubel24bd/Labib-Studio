@@ -44,3 +44,10 @@
  .categories .category>span{min-height:31%;gap:7px;padding:5px 4px;font-size:clamp(13px,3.6vw,17px);border-radius:10px 10px 0 0}
  .categories .category>span b{font-size:22px}
 }
+
+/* Four distinct 3D scenes cropped from the shared 2x2 artwork sheet */
+.categories .category>img{width:200%;height:200%;max-width:none;object-fit:fill;position:absolute;display:block;transition:none}
+.categories .category.family>img{left:0;top:0}
+.categories .category.life>img{left:-100%;top:0}
+.categories .category.learn>img{left:0;top:-100%}
+.categories .category.emotion>img{left:-100%;top:-100%}
